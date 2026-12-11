@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TaskFlow - A simple and modern task management application.">
+    <title>TaskFlow | Smart To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">✓</span>
+                <h1>TaskFlow</h1>
+            </div>
+            <p class="tagline">Organize your day, achieve your goals.</p>
+        </header>
+
+        <main class="main-content">
+            <section class="welcome-section">
+                <div>
+                    <p class="welcome-label">YOUR PERSONAL WORKSPACE</p>
+                    <h2>My Tasks</h2>
+                    <p class="welcome-text">Make today productive!</p>
+                </div>
+                <div class="date-box" id="currentDate"></div>
+            </section>
+
+            <section class="stats-container" aria-label="Task statistics">
+                <div class="stat-card">
+                    <span class="stat-icon purple">📋</span>
+                    <div><h3 id="totalTasks">0</h3><p>Total Tasks</p></div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon orange">⏳</span>
+                    <div><h3 id="pendingTasks">0</h3><p>Pending</p></div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon green">✓</span>
+                    <div><h3 id="completedTasks">0</h3><p>Completed</p></div>
+                </div>
+            </section>
+
+            <section class="task-section">
+                <div class="section-heading">
+                    <h2>My To-Do List</h2>
+                    <p>Manage your daily activities</p>
+                </div>
+
+                <form id="taskForm" class="task-form" novalidate>
+                    <label for="taskInput" class="visually-hidden">New task</label>
+                    <input type="text" id="taskInput"
+                        placeholder="What needs to be done?"
+                        maxlength="100" autocomplete="off" required>
+                    <button type="submit" id="addButton"><span aria-hidden="true">+</span> Add Task</button>
+                </form>
+                <p id="formError" class="form-error" role="alert" hidden></p>
+
+                <div class="filter-container">
+                    <div class="filters" role="group" aria-label="Filter tasks">
+                        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+                        <button type="button" class="filter-btn" data-filter="pending" aria-pressed="false">Pending</button>
+                        <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false">Completed</button>
+                    </div>
+                    <button type="button" id="clearCompleted" class="clear-btn">Clear Completed</button>
+                </div>
+
+                <ul id="taskList" class="task-list" aria-live="polite"></ul>
+
+                <div id="emptyMessage" class="empty-message" hidden>
+                    <div class="empty-icon" aria-hidden="true">📝</div>
+                    <h3 id="emptyTitle">No tasks yet!</h3>
+                    <p id="emptyText">Add your first task and start being productive.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Made with using HTML, CSS &amp; JavaScript</p>
+            <p>© 2026 TaskFlow. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
